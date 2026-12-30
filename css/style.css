@@ -12,6 +12,7 @@
   --red: #b23c26;
   --red-dark: #7f2616;
   --gold: #d9a441;
+  --money: #87590c;  /* the gold, dark enough to read on paper */
   --blue: #2f5f86;
   --green: #4d6a24;
   --go: #5f6b3c;
@@ -39,6 +40,7 @@
     --shadow: rgba(0, 0, 0, .6);
     --grid: rgba(239, 233, 214, .06);
     --gold: #e0b057;
+    --money: #e0b057;
     --blue: #6a9cc4;
     --green: #6f8f3c;
     --bar: #11130d;
@@ -48,7 +50,7 @@
 :root[data-theme="dark"] {
   --paper: #1c1f16; --paper-2: #353a29; --card: #282c1f; --field: #1f2318; --ink: #efe9d6; --ink-soft: #d8d0b6;
   --muted: #b3ad97; --red: #d0593a; --red-dark: #8f2d1a; --shadow: rgba(0, 0, 0, .6); --grid: rgba(239, 233, 214, .06);
-  --gold: #e0b057; --blue: #6a9cc4; --green: #6f8f3c; --bar: #11130d; color-scheme: dark;
+  --gold: #e0b057; --money: #e0b057; --blue: #6a9cc4; --green: #6f8f3c; --bar: #11130d; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -222,7 +224,9 @@ kbd { font-family: var(--display); font-weight: 600; font-size: .7em; border: 1.
 .hp i { position: absolute; inset: 0 auto 0 0; background: var(--red); transition: width .3s; }
 .player-hp i, .hud-hp i { background: var(--green); }
 .hp.low i { background: var(--red); animation: pulse 0.8s infinite alternate; }
-.hp span { position: relative; font-family: var(--display); font-weight: 600; font-size: .78rem; display: block; text-align: center; line-height: 16px; color: var(--ink); mix-blend-mode: normal; }
+.hp span { position: relative; font-family: var(--display); font-weight: 600; font-size: .78rem; display: block; text-align: center; line-height: 16px; color: #f8f4e7;
+  /* the number runs over the filled and the empty part of the bar alike */
+  text-shadow: 0 0 2px #262a1d, 1px 1px 0 #262a1d, -1px -1px 0 #262a1d, 1px -1px 0 #262a1d, -1px 1px 0 #262a1d; }
 .hud .hp span { color: #fff; }
 .enemy-hp[data-phase]::after {
   content: ''; position: absolute; inset: 0;
@@ -232,7 +236,7 @@ kbd { font-family: var(--display); font-weight: 600; font-size: .7em; border: 1.
 @keyframes pulse { to { opacity: .55; } }
 .timer { position: relative; height: 14px; background: var(--paper-2); border: 2px solid var(--ink); margin-top: 6px; overflow: hidden; }
 .timer i { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(-45deg, var(--red) 0 8px, var(--red-dark) 8px 16px); }
-.timer span { position: absolute; right: 6px; top: -1px; font-size: .68rem; font-family: var(--display); font-weight: 600; text-transform: uppercase; color: var(--muted); }
+.timer span { position: absolute; right: 6px; top: 0; line-height: 10px; font-size: .68rem; font-family: var(--display); font-weight: 600; text-transform: uppercase; color: var(--muted); }
 .timer.frozen i { background: #8fb7df; }
 .timer.danger { animation: tbl .3s infinite alternate; }
 .timer.easy i { display: none; }
@@ -243,7 +247,7 @@ kbd { font-family: var(--display); font-weight: 600; font-size: .7em; border: 1.
 .enemy-panel { display: flex; gap: 12px; align-items: stretch; transition: transform .2s; }
 .enemy-info { flex: 1; min-width: 0; }
 .enemy-name { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.1; }
-.enemy-name small { font-family: var(--body); font-size: .8rem; color: var(--muted); display: block; }
+.enemy-name small { font-family: var(--body); font-weight: 400; font-size: .8rem; color: var(--muted); display: block; }
 .traits { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
 .chip { font-size: .72rem; background: var(--bar); color: var(--on-bar); padding: 1px 7px; font-family: var(--display); font-weight: 600; text-transform: uppercase; cursor: help; }
 .chip-tier { background: var(--red); color: var(--on-red); }
@@ -331,7 +335,7 @@ kbd { font-family: var(--display); font-weight: 600; font-size: .7em; border: 1.
 .player-info { flex: 1; min-width: 0; }
 .player-row { display: flex; justify-content: space-between; margin-top: 4px; font-family: var(--display); font-weight: 600; font-size: .9rem; }
 .streak.hot { color: var(--red); animation: pulse .5s infinite alternate; }
-.rub { color: var(--gold); }
+.rub { color: var(--money); }
 .consumables { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
 .cons { background: var(--card); border: 2px solid var(--ink); padding: 2px 6px 2px 2px; display: flex; align-items: center; gap: 4px; cursor: pointer; font: inherit; color: var(--ink); font-size: .8rem; }
 .relic-strip { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 4px; }
@@ -358,7 +362,7 @@ kbd { font-family: var(--display); font-weight: 600; font-size: .7em; border: 1.
 .float.crit { color: var(--red); font-size: 2.1rem; }
 .float.hurt { color: var(--red); }
 .float.heal { color: var(--green); }
-.float.rub { color: var(--gold); font-size: 1.2rem; }
+.float.rub { color: var(--money); font-size: 1.2rem; }
 .float.flash { color: var(--red); font-size: 1.4rem; }
 @keyframes floatup { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -60px) scale(1); } }
 .shake { animation: shake .3s; }
@@ -538,7 +542,7 @@ blockquote small { display: block; font-size: .8rem; color: var(--muted); font-s
 .quiz-screen .qcard { text-align: left; }
 
 /* ---------- depot / study / stats / ach ---------- */
-.stars-have { font-family: var(--display); font-weight: 600; font-size: 2rem; color: var(--gold); margin: 0; }
+.stars-have { font-family: var(--display); font-weight: 600; font-size: 2rem; color: var(--money); margin: 0; }
 .stars-have small { font-family: var(--body); font-size: .9rem; color: var(--muted); }
 .upgrades { display: grid; gap: 10px; }
 .upgrade { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card); border: 2px solid var(--ink); padding: 10px 12px; }
