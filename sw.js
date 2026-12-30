@@ -1,5 +1,5 @@
 // Offline cache: stale-while-revalidate for same-origin assets.
-const CACHE = 'transsib-v2';
+const CACHE = 'transsib-v3';
 const CORE = ['./', 'index.html', 'css/style.css?v=2', 'data/words.json', 'data/sentences.json', 'manifest.webmanifest', 'icons/icon.svg',
   'js/main.js', 'js/game.js', 'js/combat.js', 'js/run.js', 'js/map.js', 'js/data.js', 'js/text.js', 'js/srs.js', 'js/rng.js',
   'js/save.js', 'js/progress.js', 'js/questions.js', 'js/minigames.js', 'js/audio.js', 'js/art.js', 'js/ui.js', 'js/kbd.js',
@@ -7,7 +7,7 @@ const CORE = ['./', 'index.html', 'css/style.css?v=2', 'data/words.json', 'data/
   'js/content/events.js', 'js/content/upgrades.js', 'js/content/achievements.js'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
