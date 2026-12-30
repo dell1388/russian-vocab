@@ -33,7 +33,7 @@ function title() {
   const today = todayStr();
   const dailyDone = p.daily.best[today] != null;
   show(`<div class="title">
-    <a class="tank" href="https://benpewitt.com/" aria-label="Back to the tank">↰ Back to the tank</a>
+    <a class="tank" href="https://benpewitt.com/" aria-label="Back to the main page">↰ Back to the main page</a>
     <a class="tank" href="https://benpewitt.com/russian/">Россия</a>
     <div class="title-poster">
       <div class="poster-rays"></div>

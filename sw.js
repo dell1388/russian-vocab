@@ -1,7 +1,7 @@
 // Offline cache: stale-while-revalidate for same-origin assets.
-const CACHE = 'transsib-v5';
+const CACHE = 'transsib-v6';
 const CORE = ['./', 'index.html', 'css/style.css?v=3', 'data/words.json', 'data/sentences.json', 'manifest.webmanifest', 'icons/icon.svg',
-  'js/main.js?v=2', 'js/game.js?v=2', 'js/combat.js?v=2', 'js/run.js', 'js/map.js', 'js/data.js', 'js/text.js', 'js/srs.js', 'js/rng.js',
+  'js/main.js?v=3', 'js/game.js?v=2', 'js/combat.js?v=2', 'js/run.js', 'js/map.js', 'js/data.js', 'js/text.js', 'js/srs.js', 'js/rng.js',
   'js/save.js', 'js/progress.js', 'js/questions.js', 'js/minigames.js', 'js/audio.js', 'js/art.js?v=2', 'js/ui.js', 'js/kbd.js',
   'js/content/route.js?v=2', 'js/content/enemies.js', 'js/content/characters.js?v=2', 'js/content/relics.js', 'js/content/consumables.js',
   'js/content/events.js', 'js/content/upgrades.js', 'js/content/achievements.js'];
