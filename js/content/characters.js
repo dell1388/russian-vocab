@@ -4,7 +4,7 @@ export const CHARACTERS = {
   komsomolets: {
     name: 'Комсомолец', en: 'Komsomol Youth', hp: 60, dmg: 10,
     desc: 'Balanced. Every 4th correct answer in a row grants +2 ₽.',
-    art: { kind: 'human', coat: '#c8102e', hat: 'budenovka', acc: 'none', skin: '#efc6a0' },
+    art: { kind: 'human', coat: '#b23c26', hat: 'budenovka', acc: 'none', skin: '#efc6a0' },
     unlock: null,
     hooks: {
       afterHit(C) { if (C.streak > 0 && C.streak % 4 === 0) C.gainRub(2); },
@@ -44,7 +44,7 @@ export const CHARACTERS = {
   hokkeist: {
     name: 'Хоккеист', en: 'Hockey Player', hp: 65, dmg: 14,
     desc: 'Hits hard. 20% less answer time.',
-    art: { kind: 'human', coat: '#c8102e', hat: 'hockey', acc: 'cccp', skin: '#efc6a0' },
+    art: { kind: 'human', coat: '#b23c26', hat: 'hockey', acc: 'cccp', skin: '#efc6a0' },
     unlock: { type: 'win', text: 'Reach Владивосток' },
     hooks: { apply(s) { s.timerMult *= 0.8; } },
   },

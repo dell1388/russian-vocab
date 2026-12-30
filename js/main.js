@@ -33,9 +33,11 @@ function title() {
   const today = todayStr();
   const dailyDone = p.daily.best[today] != null;
   show(`<div class="title">
+    <a class="tank" href="https://benpewitt.com/" aria-label="Back to the tank">↰ Back to the tank</a>
+    <a class="tank" href="https://benpewitt.com/russian/">Россия</a>
     <div class="title-poster">
       <div class="poster-rays"></div>
-      <div class="title-train"><svg viewBox="0 0 120 120">${star(60, 60, 56, '#141414')}${star(60, 60, 46, '#d9a441')}</svg></div>
+      <div class="title-train"><svg viewBox="0 0 120 120">${star(60, 60, 56, '#262a1d')}${star(60, 60, 46, '#d9a441')}</svg></div>
       <h1 class="logo">ТРАНС<span>СИБ</span></h1>
       <p class="tagline">Russian vocabulary · 9,289 km · 5,600 words</p>
     </div>
@@ -109,7 +111,7 @@ function chooseCharacter(opts = {}) {
       const c = CHARACTERS[id];
       const unlocked = p.unlocked[id];
       return `<button class="char-card ${unlocked ? '' : 'locked'}" data-id="${id}">
-        ${portrait(c.art, { bg: 'square', bgColor: unlocked ? '#c8102e' : '#777' })}
+        ${portrait(c.art, { bg: 'square', bgColor: unlocked ? '#b23c26' : '#777' })}
         <b>${esc(c.name)}</b><small>${esc(c.en)}</small>
         <span class="char-stats">♥ ${c.hp} · ⚔ ${c.dmg}</span>
         <span class="char-desc">${unlocked ? esc(c.desc) : '🔒 ' + esc(c.unlock.text)}</span></button>`;
@@ -172,7 +174,7 @@ async function daily() {
   const best = p.daily.best[date];
   const ok = await modal(`<h3>Ежедневный вызов · ${date}</h3>
     <p>Same route, enemies and starting kit for everyone today. No meta upgrades. Mixed mode.</p>
-    <div class="daily-kit">${portrait(CHARACTERS[char].art, { bg: 'square', bgColor: '#c8102e' })}<div><b>${esc(CHARACTERS[char].name)}</b><br>${badge(RELICS[relic].icon, RELICS[relic].rarity, 36)} ${esc(RELICS[relic].name)}</div></div>
+    <div class="daily-kit">${portrait(CHARACTERS[char].art, { bg: 'square', bgColor: '#b23c26' })}<div><b>${esc(CHARACTERS[char].name)}</b><br>${badge(RELICS[relic].icon, RELICS[relic].rarity, 36)} ${esc(RELICS[relic].name)}</div></div>
     <p>Streak: <b>${p.daily.streak || 0}</b> day(s)${best != null ? ` · today's best: <b>${best}</b>` : ''}</p>
     ${p.run ? '<p class="warn">Starting abandons your current run.</p>' : ''}`, [{ label: 'Start', value: true, cls: 'btn-red' }, { label: 'Cancel', value: false, cls: 'btn-ghost' }]);
   if (!ok) return;

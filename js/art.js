@@ -1,8 +1,8 @@
 // Flat, poster-style SVG art generated from small specs. No external images.
 
-const INK = '#141414';
-const RED = '#c8102e';
-const PAPER = '#f3e9d2';
+const INK = '#262a1d';
+const RED = '#b23c26';
+const PAPER = '#efe9d6';
 const GOLD = '#d9a441';
 
 const eyes = (y = 62, gap = 9, r = 2.6, color = INK) =>

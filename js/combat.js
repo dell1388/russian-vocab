@@ -584,7 +584,7 @@ export class Combat {
     const e = this.enemy;
     const c = CHARACTERS[this.run.char];
     const bossBg = e.tier === 'boss' ? 'rays' : 'circle';
-    const bgColor = e.tier === 'boss' ? '#141414' : e.tier === 'elite' ? '#1d4e89' : '#c8102e';
+    const bgColor = e.tier === 'boss' ? '#262a1d' : e.tier === 'elite' ? '#1d4e89' : '#b23c26';
     const line = e.def.lines ? this.rng.pick(e.def.lines) : null;
     show(`
       <div class="combat tier-${e.tier}">

@@ -133,11 +133,11 @@ export function showMap(run) {
     const info = NODE_INFO[n.type];
     const isAvail = f === 'boss' ? avail.includes('boss') : run.pos.floor === f - 1 || (run.pos.floor === -1 && f === 0) ? avail.includes(i) : false;
     const cls = ['node', `node-${n.type}`, n.done ? 'done' : '', isAvail ? 'avail' : '', run.pos.floor === f && run.pos.idx === i ? 'here' : ''].join(' ');
-    const art = n.type === 'boss' ? portrait(ENEMIES[L.boss].art, { bg: 'circle', bgColor: '#141414' }) : icon(info.icon, 'currentColor', 30);
+    const art = n.type === 'boss' ? portrait(ENEMIES[L.boss].art, { bg: 'circle', bgColor: '#262a1d' }) : icon(info.icon, 'currentColor', 30);
     return `<button class="${cls}" style="left:${x}%;top:${y}px" data-f="${f}" data-i="${i}" ${isAvail ? '' : 'disabled'} aria-label="${info.en} — ${esc(n.station)}">
       <span class="node-ic">${art}</span><span class="node-name">${esc(n.station)}</span><span class="node-type">${info.ru}</span></button>`;
   };
-  rows.push(`<div class="node node-city ${run.pos.floor === -1 ? 'here' : 'done'}" style="left:50%;top:${H / 2}px"><span class="node-ic">${icon('city', '#f3e9d2', 30)}</span><span class="node-name">${esc(L.from)}</span></div>`);
+  rows.push(`<div class="node node-city ${run.pos.floor === -1 ? 'here' : 'done'}" style="left:50%;top:${H / 2}px"><span class="node-ic">${icon('city', '#efe9d6', 30)}</span><span class="node-name">${esc(L.from)}</span></div>`);
   for (let f = 0; f < FLOORS_PER_LEG; f++) leg.floors[f].forEach((n, i) => { const p = nodePos(f, i); rows.push(nodeBtn(n, f, i, p.x, p.y)); });
   rows.push(nodeBtn(leg.boss, 'boss', 0, 50, (FLOORS_PER_LEG + 1) * H + H / 2));
 
@@ -179,9 +179,9 @@ async function travel(run, f, i) {
 }
 
 function trainSvg() {
-  return `<svg viewBox="0 0 220 70" width="220" height="70"><rect x="0" y="20" width="60" height="34" fill="#141414"/><rect x="62" y="20" width="60" height="34" fill="#c8102e"/><rect x="124" y="14" width="64" height="40" fill="#141414"/><rect x="176" y="2" width="12" height="16" fill="#141414"/><path d="M188 54 L212 54 L200 36 L188 36 Z" fill="#c8102e"/>${star(156, 34, 9, '#d9a441')}
-    ${[12, 46, 74, 108, 136, 172].map((x) => `<circle cx="${x}" cy="58" r="8" fill="#3a3a3a" stroke="#f3e9d2" stroke-width="2"/>`).join('')}
-    <rect x="8" y="26" width="14" height="10" fill="#f3e9d2"/><rect x="30" y="26" width="14" height="10" fill="#f3e9d2"/><rect x="70" y="26" width="14" height="10" fill="#f3e9d2"/><rect x="92" y="26" width="14" height="10" fill="#f3e9d2"/></svg>`;
+  return `<svg viewBox="0 0 220 70" width="220" height="70"><rect x="0" y="20" width="60" height="34" fill="#262a1d"/><rect x="62" y="20" width="60" height="34" fill="#b23c26"/><rect x="124" y="14" width="64" height="40" fill="#262a1d"/><rect x="176" y="2" width="12" height="16" fill="#262a1d"/><path d="M188 54 L212 54 L200 36 L188 36 Z" fill="#b23c26"/>${star(156, 34, 9, '#d9a441')}
+    ${[12, 46, 74, 108, 136, 172].map((x) => `<circle cx="${x}" cy="58" r="8" fill="#3a3a3a" stroke="#efe9d6" stroke-width="2"/>`).join('')}
+    <rect x="8" y="26" width="14" height="10" fill="#efe9d6"/><rect x="30" y="26" width="14" height="10" fill="#efe9d6"/><rect x="70" y="26" width="14" height="10" fill="#efe9d6"/><rect x="92" y="26" width="14" height="10" fill="#efe9d6"/></svg>`;
 }
 
 export async function resumeRun(run) {
@@ -242,7 +242,7 @@ async function enemyIntro(id, type) {
   const e = ENEMIES[id];
   const boss = type === 'boss';
   show(`<div class="intro ${boss ? 'intro-boss' : 'intro-elite'}">
-    <div class="intro-art">${portrait(e.art, { bg: 'rays', bgColor: boss ? '#141414' : '#1d4e89' })}</div>
+    <div class="intro-art">${portrait(e.art, { bg: 'rays', bgColor: boss ? '#262a1d' : '#1d4e89' })}</div>
     <div class="intro-text"><span class="intro-kicker">${boss ? 'БОСС' : 'ЭЛИТА'}</span><h1>${esc(e.name)}</h1><p>${esc(e.en)}</p>
     ${e.lines ? `<blockquote lang="ru">«${esc(e.lines[0][0])}»<small>${esc(e.lines[0][1])}</small></blockquote>` : ''}
     <p class="muted small">${boss ? 'Phases change the question type as its health drops.' : 'Elites demand typed answers.'}</p>
@@ -269,7 +269,7 @@ async function rewards(run, type) {
   audio.sfx('coin');
   const root = show(`${hud(run)}<div class="panel reward">
     <h2>${type === 'boss' ? 'Победа над боссом!' : 'Победа!'} <small>Victory</small></h2>
-    <div class="loot"><div class="loot-item">${icon('rouble', '#c8102e', 40)}<b>+${rub} ₽</b></div>
+    <div class="loot"><div class="loot-item">${icon('rouble', '#b23c26', 40)}<b>+${rub} ₽</b></div>
     ${cons ? `<div class="loot-item">${badge(CONSUMABLES[cons].icon, 'common', 40)}<b>${esc(CONSUMABLES[cons].name)}</b><small>${esc(CONSUMABLES[cons].desc)}</small></div>` : ''}</div>
     ${choices.length ? `<h3>Выберите значок <small>Choose a relic</small></h3><div class="relic-choices">${choices.map((id) => relicCard(id)).join('')}</div>` : ''}
     <button class="btn btn-big btn-continue">${choices.length ? 'Skip' : 'Дальше'} <small>${choices.length ? 'take nothing' : 'continue'}</small></button></div>`, 'screen-reward');
@@ -329,7 +329,7 @@ async function shop(run, node) {
           const c = CONSUMABLES[x.id];
           return `<button class="cons-card" data-i="${i}" ${x.sold ? 'disabled' : ''}>${badge(c.icon, 'common', 44)}<b>${esc(c.name)}</b><span>${esc(c.desc)}</span><em class="price">${x.sold ? 'продано' : price(c.price) + ' ₽'}</em></button>`;
         }).join('')}
-          <button class="cons-card heal-card" ${st.healUsed ? 'disabled' : ''}>${icon('tea', '#c8102e', 44)}<b>Врач</b><span>Heal 35% HP</span><em class="price">${st.healUsed ? 'продано' : healPrice + ' ₽'}</em></button></div>
+          <button class="cons-card heal-card" ${st.healUsed ? 'disabled' : ''}>${icon('tea', '#b23c26', 44)}<b>Врач</b><span>Heal 35% HP</span><em class="price">${st.healUsed ? 'продано' : healPrice + ' ₽'}</em></button></div>
         <button class="btn btn-big btn-leave">Уйти <small>leave</small></button></div>`, 'screen-shop');
       bindHud(run, draw);
       const buy = (cost, fn) => {
@@ -468,7 +468,7 @@ async function treasure(run) {
   audio.sfx('relic');
   await new Promise((resolve) => {
     show(`${hud(run)}<div class="panel reward"><h2>Сундук! <small>Treasure</small></h2>
-      <div class="loot"><div class="loot-item">${icon('rouble', '#c8102e', 40)}<b>+${rub} ₽</b></div></div>
+      <div class="loot"><div class="loot-item">${icon('rouble', '#b23c26', 40)}<b>+${rub} ₽</b></div></div>
       ${r ? `<div class="relic-choices">${relicCard(id)}</div>` : ''}
       <button class="btn btn-big btn-continue">Дальше <small>continue</small></button></div>`, 'screen-reward');
     bindHud(run, () => {});
@@ -526,7 +526,7 @@ export async function endRun(run, win, reason = 'dead', killer = null) {
   const s = run.stats;
   const acc = s.correct + s.wrong ? Math.round((s.correct / (s.correct + s.wrong)) * 100) : 0;
   const L = LEGS[Math.min(run.leg, LEGS.length - 1)];
-  show(`<div class="poster ${win ? 'poster-win' : 'poster-lose'}" style="--leg:${win ? '#c8102e' : '#141414'}">
+  show(`<div class="poster ${win ? 'poster-win' : 'poster-lose'}" style="--leg:${win ? '#b23c26' : '#262a1d'}">
     <div class="poster-rays"></div>
     <div class="poster-body">
       <span class="kicker">${win ? 'Транссибирская магистраль пройдена' : reason === 'abandon' ? 'Поездка прервана' : 'Конец пути'}</span>

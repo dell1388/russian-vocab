@@ -6,7 +6,7 @@ export const LEGS = [
     stations: ['Владимир', 'Ковров', 'Вязники', 'Нижний Новгород', 'Семёнов', 'Шахунья', 'Котельнич', 'Чебоксары', 'Зеленодольск'],
     enemies: ['gopnik', 'kontroler', 'domovoi', 'komar'],
     elites: ['byurokrat', 'provodnitsa'],
-    color: '#c8102e',
+    color: '#b23c26',
   },
   {
     from: 'Казань', fromEn: 'Kazan', to: 'Екатеринбург', toEn: 'Yekaterinburg', boss: 'mednaya',
